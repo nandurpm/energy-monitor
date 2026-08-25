@@ -43,3 +43,9 @@ Tests cover kWh and tariff calculations, validation, daily/weekly/monthly aggreg
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://energy-monitor-3ckp.onrender.com](https://energy-monitor-3ckp.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://energy-monitor-3ckp.onrender.com -->
