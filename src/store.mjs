@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: store.mjs
+ * PURPOSE: Loads, validates, and persists Personal Energy Monitor records in local JSON or SQLite storage.
+ * ============================================================
+ */
+
 import { mkdir,readFile,writeFile } from "node:fs/promises";
 import { dirname,resolve } from "node:path";
 import { validateLedger } from "./model.mjs";

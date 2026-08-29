@@ -88,3 +88,19 @@ The same Node.js commands work in Windows PowerShell, Windows Command Prompt, an
 
 This project follows its existing local-first and read-only boundaries. Demo/report content is generated or supplied through the documented local workflow; a hosted page does not provide hidden access to your device, private files, hardware, accounts, or network.
 
+## Project structure
+
+| Path | Responsibility |
+|---|---|
+| [`fixtures/`](fixtures/README.md) | Contains deterministic synthetic input used by Personal Energy Monitor's demonstrations and tests. |
+| [`src/`](src/README.md) | Contains the production implementation of Personal Energy Monitor: command handling, domain rules, storage, reports, and local serving as applicable. |
+| [`tests/`](tests/README.md) | Contains automated regression tests for Personal Energy Monitor's public behavior and important safety constraints. |
+
+Important root files include `package.json` for supported commands, `run-local.sh` and `run-local.cmd` where present for platform launchers, and this README as the primary developer entry point.
+
+## Documentation map
+
+- [`fixtures/README.md`](fixtures/README.md) — Contains deterministic synthetic input used by Personal Energy Monitor's demonstrations and tests.
+- [`src/README.md`](src/README.md) — Contains the production implementation of Personal Energy Monitor: command handling, domain rules, storage, reports, and local serving as applicable.
+- [`tests/README.md`](tests/README.md) — Contains automated regression tests for Personal Energy Monitor's public behavior and important safety constraints.
+

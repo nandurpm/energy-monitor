@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: energy.test.mjs
+ * PURPOSE: Exercises Personal Energy Monitor's domain behavior, validation, persistence, reporting, and safety boundaries with the Node.js test runner.
+ * ============================================================
+ */
+
 import assert from "node:assert/strict";
 import { mkdtemp,rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
