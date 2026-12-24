@@ -8,14 +8,14 @@
 |---|---|
 | Appliance catalog | Stores appliance name, rated watts, category, and local totals. |
 | Manual readings | Records date, optional hour, measured kWh or runtime-based estimate. |
-| Tariff and cost | Uses your editable tariff per kWh to calculate estimated energy cost. |
+| Tariff and cost | Uses your editable tariff per kWh and a three-letter currency code to calculate estimated energy cost. |
 | Summaries | Builds daily, weekly, monthly, appliance, and recorded-hour peak comparisons. |
 | Dashboard | Includes data-entry forms, appliance table, consumption and cost charts, filters, tariff controls, and browser downloads. |
 | Exports | Produces local JSON, CSV, and self-contained HTML. |
 
 ## Local Linux and Windows use
 
-Install **Node.js 22+** and pnpm. This is a portable local app rather than a hosted service or native installer, so it has no public website URL.
+Install **Node.js 22+** and pnpm. This is a portable local app with a separate synthetic hosted demo, not a native installer.
 
 | Task | Linux / macOS shell | Windows PowerShell or Command Prompt |
 |---|---|---|
@@ -27,7 +27,7 @@ Install **Node.js 22+** and pnpm. This is a portable local app rather than a hos
 | Export interactive dashboard | `./run-local.sh export --ledger data/home.json --format html --out reports/home.html` | `run-local.cmd export --ledger data\home.json --format html --out reports\home.html` |
 | Serve demo/report locally on a chosen port | `./run-local.sh serve reports/demo --port=4055` | `run-local.cmd serve reports\demo --port=4055` |
 
-The report server binds only to `127.0.0.1`. Browser form changes exist only in that tab until you download the updated JSON ledger and intentionally save/import it with the CLI.
+The local report server binds only to `127.0.0.1` and serves only the documented report assets. The hosted demo renders its bundled synthetic fixture in memory and never scans or reads local report directories. Browser form changes exist only in that tab until you download the updated JSON ledger and intentionally save/import it with the CLI.
 
 ## Validation
 
@@ -38,7 +38,7 @@ pnpm check
 pnpm demo
 ```
 
-Tests cover kWh and tariff calculations, validation, daily/weekly/monthly aggregation, date grouping, local persistence, and dashboard controls. All values in `fixtures/demo-ledger.json` are simulated.
+Tests cover kWh and tariff calculations, strict calendar dates, integer recorded hours, unique IDs, measured/estimated consistency, safe CSV, local persistence and dashboard controls. Missing-hour readings remain in daily totals but are never treated as an hourly peak. Ledger creation never overwrites an existing file; inconsistent or unsupported ledgers are rejected without rewriting their contents. All values in `fixtures/demo-ledger.json` are simulated.
 
 ## License
 
@@ -46,7 +46,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://energy-monitor-3ckp.onrender.com](https://energy-monitor-3ckp.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://energy-monitor-3ckp.onrender.com](https://energy-monitor-3ckp.onrender.com). The hosted view uses simulated data; tab-only edits are never saved by the server. It is read-only on the server and preserves the repository's documented local-first boundaries.
 
 <!-- render-live-url:https://energy-monitor-3ckp.onrender.com -->
 
